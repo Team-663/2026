@@ -29,6 +29,7 @@ import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.Intake;
 import frc.robot.commands.AutoRunAgitator;
+import frc.robot.commands.AutoRunIntake;
 import frc.robot.commands.AutoSetTurret;
 import frc.robot.commands.AutoShootBalls;
 import com.pathplanner.lib.commands.PathPlannerAuto;
@@ -129,6 +130,8 @@ public class RobotContainer
         NamedCommands.registerCommand("TurretRight40",  AutoSetTurret.create(shooter,  40.0, 2.0));
         NamedCommands.registerCommand("RunAgitator",     AutoRunAgitator.create(shooter, 0.5, 1.0));
         NamedCommands.registerCommand("RunAgitatorBackwards", AutoRunAgitator.create(shooter, -.75, 0.25));
+        NamedCommands.registerCommand("TurnOnIntake", AutoRunIntake.create(intake, Constants.IntakeConstants.INTAKE_ROLLER_IN_SPEED, 4.0));
+        // RunIntake command
 
         // Have the autoChooser pull in all PathPlanner autos as options
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -142,6 +145,8 @@ public class RobotContainer
         autoChooser.addOption("Shoot Close Right Then Backup", new PathPlannerAuto("ShootCloseRightThenBackup"));
         autoChooser.addOption("Shoot Mid Left Then Backup",    new PathPlannerAuto("ShootMidLeftThenBackup"));
         autoChooser.addOption("Shoot Mid Right Then Backup",   new PathPlannerAuto("ShootMidRightThenBackup"));
+        autoChooser.addOption("Shoot Mid Left Then Midfield",    new PathPlannerAuto("ShootMidLeftThenToMidfield"));
+        autoChooser.addOption("Shoot Mid Right Then Midfield",   new PathPlannerAuto("ShootMidRightThenToMidfield"));
 
         // ── Basic drive tests ──────────────────────────────────────────────────
         autoChooser.addOption("Drive Forward 1s", drivebase.driveForward().withTimeout(1));
