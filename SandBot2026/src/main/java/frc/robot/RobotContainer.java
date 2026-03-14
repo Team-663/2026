@@ -33,8 +33,10 @@ import frc.robot.commands.AutoRunIntake;
 import frc.robot.commands.AutoSetTurret;
 import frc.robot.commands.AutoShootBalls;
 import com.pathplanner.lib.commands.PathPlannerAuto;
+import frc.robot.commands.LockOnHub;
 import frc.robot.commands.ShootBalls;
 import frc.robot.commands.SpinShooter;
+import frc.robot.subsystems.VisionHelper;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -51,6 +53,7 @@ public class RobotContainer
 
     private final Shooter shooter = new Shooter();
     private final Intake intake = new Intake();
+    private final VisionHelper vision = new VisionHelper();
     // Establish a Sendable Chooser that will be able to be sent to the SmartDashboard, allowing selection of desired auto
     private final SendableChooser<Command> autoChooser;
     public final Field2d field = new Field2d();
@@ -295,6 +298,12 @@ public class RobotContainer
             // Start button resets the hood encoder to 0 for debugging
             operatorXbox.start()
                 .onTrue(Commands.runOnce(() -> shooter.resetHoodEncoder(), shooter));
+
+            // Left stick button (L3) activates vision lock-on to the nearest reef (hub) AprilTag.
+            // Hold to track; release to hold the final turret position.
+            operatorXbox.leftStick()
+                .whileTrue(new LockOnHub(shooter, vision))
+                .onFalse(shooter.holdTurretPositionCmd());
         }
     }
 
