@@ -25,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.Constants.ShooterConstants;
+import frc.robot.Constants.DrivebaseConstants;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.Intake;
@@ -36,6 +37,8 @@ import com.pathplanner.lib.commands.PathPlannerAuto;
 import frc.robot.commands.LockOnHub;
 import frc.robot.commands.ShootBalls;
 import frc.robot.commands.SpinShooter;
+import frc.robot.commands.DemoSpinShooter;
+import frc.robot.commands.DemoShootBalls;
 import frc.robot.subsystems.VisionHelper;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
@@ -66,9 +69,9 @@ public class RobotContainer
             () -> -driverXbox.getLeftY(),
             () -> -driverXbox.getLeftX())
             .withControllerRotationAxis(driverXbox::getRightX)
-            .scaleRotation(-0.5)
+            .scaleRotation(Constants.DEMO_MODE ? -0.25 : -0.5)
             .deadband(OperatorConstants.DEADBAND)
-            .scaleTranslation(1.0)
+            .scaleTranslation(Constants.DEMO_MODE ? DrivebaseConstants.DEMO_TRANSLATION_SCALE : 1.0)
             .allianceRelativeControl(true)
             .cubeTranslationControllerAxis(true);
 
@@ -224,42 +227,87 @@ public class RobotContainer
 
             
             // A button is for short shots
-            operatorXbox.a()
-                        //.whileTrue(shooter.shooterSetRPMCmd(Constants.ShooterConstants.SHOOTER_RPM_LOW))
-                        .whileTrue(new SpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_LOW, Constants.ShooterConstants.HOOD_ANGLE_SHORT_SHOT))
-                        .onFalse(shooter.shooterOffCmd());
-            operatorXbox.b()
-                        .whileTrue(new SpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_MEDIUM, Constants.ShooterConstants.HOOD_ANGLE_MEDIUM_SHOT))
-                        .onFalse(shooter.shooterOffCmd());
-            operatorXbox.y()
-                        .whileTrue(new SpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_HIGH, Constants.ShooterConstants.HOOD_ANGLE_LONG_SHOT))
-                        .onFalse(shooter.shooterOffCmd());
+            if (Constants.DEMO_MODE) {
+                operatorXbox.a()
+                            .whileTrue(new DemoSpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_LOW))
+                            .onFalse(shooter.shooterOffCmd());
+                operatorXbox.b()
+                            .whileTrue(new DemoSpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_MEDIUM))
+                            .onFalse(shooter.shooterOffCmd());
+                operatorXbox.y()
+                            .whileTrue(new DemoSpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_HIGH))
+                            .onFalse(shooter.shooterOffCmd());
+            } else {
+                operatorXbox.a()
+                            //.whileTrue(shooter.shooterSetRPMCmd(Constants.ShooterConstants.SHOOTER_RPM_LOW))
+                            .whileTrue(new SpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_LOW, Constants.ShooterConstants.HOOD_ANGLE_SHORT_SHOT))
+                            .onFalse(shooter.shooterOffCmd());
+                operatorXbox.b()
+                            .whileTrue(new SpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_MEDIUM, Constants.ShooterConstants.HOOD_ANGLE_MEDIUM_SHOT))
+                            .onFalse(shooter.shooterOffCmd());
+                operatorXbox.y()
+                            .whileTrue(new SpinShooter(shooter, Constants.ShooterConstants.SHOOTER_RPM_HIGH, Constants.ShooterConstants.HOOD_ANGLE_LONG_SHOT))
+                            .onFalse(shooter.shooterOffCmd());
+            }
 
                             
-            //X Button sets turret angle to 0
-            operatorXbox.x()
-                .onTrue(shooter.setTurretAngleCmd(0.0));
+            //Right bumper will allow continuous shooting
+            //operatorXbox.rightBumper()
+                
             
             
             // Right trigger/bumpers are for the KICKER/AGITATOR
-            // Trigger to control shooting
-            operatorXbox.rightTrigger(0.1)
-                .whileTrue(new ShootBalls(shooter))
-                .onFalse(Commands.runOnce(() -> {
-                    shooter.setKickerPctOutput(0.0);
-                    shooter.setAgitatorPctOutput(0.0);
-                })); // no subsystem requirement — must not interrupt SpinShooter
+            if (Constants.DEMO_MODE) {
+                // Demo mode: trigger feeds for 0.25 seconds, bumper feeds continuously
+                operatorXbox.rightTrigger(0.1)
+                    .whileTrue(new DemoShootBalls(shooter, 0.25))
+                    .onFalse(Commands.runOnce(() -> {
+                        shooter.setKickerPctOutput(0.0);
+                        shooter.setAgitatorPctOutput(0.0);
+                    }));
 
-            // Right bumper will drive both kicker and agitator backwards in case something is stuck    
-           operatorXbox.rightBumper()
-                .whileTrue(Commands.run(() -> {
-                    shooter.setKickerPctOutput(-Constants.ShooterConstants.KICKER_FEED_SPEED);
-                    shooter.setAgitatorPctOutput(-Constants.ShooterConstants.AGITATOR_FEED_SPEED);
-                }, shooter))
-                .onFalse(Commands.runOnce(() -> {
-                    shooter.setKickerPctOutput(0.0);
-                    shooter.setAgitatorPctOutput(0.0);
-                }, shooter));
+                operatorXbox.rightBumper()
+                    .whileTrue(new DemoShootBalls(shooter, 0))
+                    .onFalse(Commands.runOnce(() -> {
+                        shooter.setKickerPctOutput(0.0);
+                        shooter.setAgitatorPctOutput(0.0);
+                    }));
+
+                    // use X to run the kicker and agitator backwards in case of a jam
+                    operatorXbox.x()
+                    .whileTrue(Commands.run(() -> {
+                        shooter.setKickerPctOutput(-Constants.ShooterConstants.KICKER_FEED_SPEED);
+                        shooter.setAgitatorPctOutput(-Constants.ShooterConstants.AGITATOR_FEED_SPEED);
+                    }, shooter))
+                    .onFalse(Commands.runOnce(() -> {
+                        shooter.setKickerPctOutput(0.0);
+                        shooter.setAgitatorPctOutput(0.0);
+                    }, shooter));
+            } else {
+                // Normal mode: trigger feeds continuously
+                operatorXbox.rightTrigger(0.1)
+                    .whileTrue(new ShootBalls(shooter))
+                    .onFalse(Commands.runOnce(() -> {
+                        shooter.setKickerPctOutput(0.0);
+                        shooter.setAgitatorPctOutput(0.0);
+                    })); // no subsystem requirement — must not interrupt SpinShooter
+
+                // Right bumper will drive both kicker and agitator backwards in case something is stuck    
+                operatorXbox.rightBumper()
+                    .whileTrue(Commands.run(() -> {
+                        shooter.setKickerPctOutput(-Constants.ShooterConstants.KICKER_FEED_SPEED);
+                        shooter.setAgitatorPctOutput(-Constants.ShooterConstants.AGITATOR_FEED_SPEED);
+                    }, shooter))
+                    .onFalse(Commands.runOnce(() -> {
+                        shooter.setKickerPctOutput(0.0);
+                        shooter.setAgitatorPctOutput(0.0);
+                    }, shooter));
+
+                //X Button sets turret angle to 0
+                operatorXbox.x()
+                    .onTrue(shooter.setTurretAngleCmd(0.0));
+
+            }
                 
             // Left trigger is for INTAKE ROLLERS 
             operatorXbox.leftTrigger(0.1)

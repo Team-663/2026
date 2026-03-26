@@ -8,6 +8,12 @@ import edu.wpi.first.math.util.Units;
 /** Add your docs here. */
 public class Constants 
 {
+    /**
+     * Set to true to enable demo mode.
+     * Demo mode limits drive speed and remaps shooter controls for safe demonstrations.
+     */
+    public static final boolean DEMO_MODE = true;
+
     public static class CANConstants
     {   // PIGEON = 20
         // BackLeftDrive/Angle:    4,  5
@@ -31,6 +37,11 @@ public class Constants
     public static class DrivebaseConstants
     {
         public static final double MAX_SPEED = Units.feetToMeters(15.5);
+
+        /** Demo mode: translation speed is 20% of normal. */
+        public static final double DEMO_TRANSLATION_SCALE = 0.20;
+        /** Demo mode: rotation speed is 50% of normal. */
+        public static final double DEMO_ROTATION_SCALE = 0.50;
     }
 
     public static class OperatorConstants
