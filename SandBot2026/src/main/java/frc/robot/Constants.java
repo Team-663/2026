@@ -73,10 +73,10 @@ public class Constants
         // Set to true if the encoder counts opposite to your desired positive direction.
         public static final boolean TURRET_ENCODER_INVERTED = false;
 
-        public static final double TURRET_PID_P = 0.04;  // output per degree of error
+        public static final double TURRET_PID_P = 0.025; // output per degree of error (was 0.04)
         public static final double TURRET_PID_I = 0.0;
-        public static final double TURRET_PID_D = 0.002;
-        public static final double TURRET_ERROR_TOLERANCE = 1.0; // degrees (output shaft)
+        public static final double TURRET_PID_D = 0.001; // reduced to cut dithering (was 0.002)
+        public static final double TURRET_ERROR_TOLERANCE = 2.0; // degrees (output shaft)
 
         // Soft travel limits — degrees of the output shaft, relative to straight = 0°.
         public static final double TURRET_SOFT_LIMIT_FORWARD =  40.0; // degrees

@@ -103,19 +103,30 @@ public class Shooter extends SubsystemBase
         if (m_turretPIDEnabled)
         {
             double currentAngle = getTurretAngle();
-            double output = m_turretPID.calculate(currentAngle, m_targetTurretPosition);
+            double error = m_targetTurretPosition - currentAngle;
 
-            m_turretPIDOutput = output;  // save for SmartDashboard
+            // Deadband: if within tolerance, stop the motor to prevent dithering
+            if (Math.abs(error) <= ShooterConstants.TURRET_ERROR_TOLERANCE)
+            {
+                m_turretPIDOutput = 0.0;
+                m_turretMotor.set(0.0);
+            }
+            else
+            {
+                double output = m_turretPID.calculate(currentAngle, m_targetTurretPosition);
 
-            output = MathUtil.clamp(output,
-                -ShooterConstants.TURRET_MAX_OUTPUT,
-                 ShooterConstants.TURRET_MAX_OUTPUT);
+                m_turretPIDOutput = output;  // save for SmartDashboard
 
-            // Soft-limit enforcement: cut output if past the limit in that direction
-            if (currentAngle >= ShooterConstants.TURRET_SOFT_LIMIT_FORWARD && output > 0) output = 0;
-            if (currentAngle <= ShooterConstants.TURRET_SOFT_LIMIT_REVERSE && output < 0) output = 0;
+                output = MathUtil.clamp(output,
+                    -ShooterConstants.TURRET_MAX_OUTPUT,
+                     ShooterConstants.TURRET_MAX_OUTPUT);
 
-            m_turretMotor.set(output);
+                // Soft-limit enforcement: cut output if past the limit in that direction
+                if (currentAngle >= ShooterConstants.TURRET_SOFT_LIMIT_FORWARD && output > 0) output = 0;
+                if (currentAngle <= ShooterConstants.TURRET_SOFT_LIMIT_REVERSE && output < 0) output = 0;
+
+                m_turretMotor.set(output);
+            }
         }
 
         updateSmartDashboard();

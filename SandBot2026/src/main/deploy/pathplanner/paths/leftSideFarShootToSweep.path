@@ -8,27 +8,11 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.1721683309557767,
-        "y": 7.2890727532097
+        "x": 3.922610556348074,
+        "y": 7.53490727532097
       },
       "isLocked": false,
       "linkedName": "FarLeftShotSpot"
-    },
-    {
-      "anchor": {
-        "x": 5.0612125534950065,
-        "y": 7.340827389443652
-      },
-      "prevControl": {
-        "x": 4.543612260441747,
-        "y": 7.351390660730454
-      },
-      "nextControl": {
-        "x": 6.329201141226817,
-        "y": 7.314950071326677
-      },
-      "isLocked": false,
-      "linkedName": null
     },
     {
       "anchor": {
@@ -48,12 +32,12 @@
     },
     {
       "anchor": {
-        "x": 8.166490727532096,
-        "y": 5.619985734664765
+        "x": 7.920313253012047,
+        "y": 5.16055421686747
       },
       "prevControl": {
-        "x": 8.231184022824536,
-        "y": 6.5127532097004295
+        "x": 8.238619854596703,
+        "y": 6.06755421686747
       },
       "nextControl": null,
       "isLocked": false,
@@ -62,28 +46,21 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.4413646055437005,
+      "waypointRelativePos": 0.2,
       "rotationDegrees": 0.0
     },
     {
-      "waypointRelativePos": 1.1066098081023321,
+      "waypointRelativePos": 0.5,
       "rotationDegrees": 0.0
     },
     {
-      "waypointRelativePos": 1.5159914712153526,
+      "waypointRelativePos": 0.921108742004259,
       "rotationDegrees": -90.0
     }
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [
-    {
-      "name": "TurnOnIntake",
-      "waypointRelativePos": 2.0,
-      "endWaypointRelativePos": null,
-      "command": null
-    }
-  ],
+  "eventMarkers": [],
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,
@@ -94,7 +71,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -92.66300076606714
+    "rotation": -110.0
   },
   "reversed": false,
   "folder": null,

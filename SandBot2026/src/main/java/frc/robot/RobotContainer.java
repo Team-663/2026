@@ -133,7 +133,7 @@ public class RobotContainer
         NamedCommands.registerCommand("TurretRight40",  AutoSetTurret.create(shooter,  40.0, 2.0));
         NamedCommands.registerCommand("RunAgitator",     AutoRunAgitator.create(shooter, 0.5, 1.0));
         NamedCommands.registerCommand("RunAgitatorBackwards", AutoRunAgitator.create(shooter, -.75, 0.25));
-        NamedCommands.registerCommand("TurnOnIntake", AutoRunIntake.create(intake, Constants.IntakeConstants.INTAKE_ROLLER_IN_SPEED, 4.0));
+        NamedCommands.registerCommand("TurnOnIntake", AutoRunIntake.create(intake, Constants.IntakeConstants.INTAKE_ROLLER_IN_SPEED, 5.0));
         // RunIntake command
 
         // Have the autoChooser pull in all PathPlanner autos as options

@@ -36,9 +36,22 @@
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "rightSideFarShootToSweep"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "rightSideFarShootToSweep"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "TurnOnIntake"
+                }
+              }
+            ]
           }
         }
       ]

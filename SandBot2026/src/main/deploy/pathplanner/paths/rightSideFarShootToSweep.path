@@ -8,27 +8,11 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.0,
-        "y": 0.71623395149786
+        "x": 3.778710843373494,
+        "y": 0.31957831325301184
       },
       "isLocked": false,
       "linkedName": "FarRightShotSpot"
-    },
-    {
-      "anchor": {
-        "x": 4.000242510699001,
-        "y": 0.5609700427960058
-      },
-      "prevControl": {
-        "x": 3.016856446983329,
-        "y": 0.5369850168517197
-      },
-      "nextControl": {
-        "x": 4.5307275320970035,
-        "y": 0.5739087018544944
-      },
-      "isLocked": false,
-      "linkedName": null
     },
     {
       "anchor": {
@@ -36,24 +20,24 @@
         "y": 0.71623395149786
       },
       "prevControl": {
-        "x": 6.717360912981454,
-        "y": 0.7032952924393738
+        "x": 5.538072289156627,
+        "y": 0.5709156626506025
       },
       "nextControl": {
-        "x": 8.764104819479938,
-        "y": 0.7253032914339782
+        "x": 8.534290417889691,
+        "y": 0.7536606600076399
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 8.334693295292439,
-        "y": 2.191241084165479
+        "x": 8.029590361445782,
+        "y": 3.0624337349397592
       },
       "prevControl": {
-        "x": 8.32175463623395,
-        "y": 1.5054921540656199
+        "x": 8.488554216867469,
+        "y": 2.3958433734939764
       },
       "nextControl": null,
       "isLocked": false,
@@ -62,28 +46,21 @@
   ],
   "rotationTargets": [
     {
-      "waypointRelativePos": 0.7164179104477724,
+      "waypointRelativePos": 0.20042643923240758,
       "rotationDegrees": 0.0
     },
     {
-      "waypointRelativePos": 1.3880597014925227,
+      "waypointRelativePos": 0.7,
       "rotationDegrees": 0.0
     },
     {
-      "waypointRelativePos": 2.1044776119403057,
+      "waypointRelativePos": 1.1044776119403057,
       "rotationDegrees": 90.0
     }
   ],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [
-    {
-      "name": "TurnOnIntake",
-      "waypointRelativePos": 2.1877110060769778,
-      "endWaypointRelativePos": null,
-      "command": null
-    }
-  ],
+  "eventMarkers": [],
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,
@@ -94,7 +71,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 95.5993393365206
+    "rotation": 110.0
   },
   "reversed": false,
   "folder": null,
