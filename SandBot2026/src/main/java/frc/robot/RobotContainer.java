@@ -29,11 +29,14 @@ import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.Intake;
 import frc.robot.commands.AutoRunAgitator;
+import frc.robot.commands.AutoRunIntake;
 import frc.robot.commands.AutoSetTurret;
 import frc.robot.commands.AutoShootBalls;
 import com.pathplanner.lib.commands.PathPlannerAuto;
+import frc.robot.commands.LockOnHub;
 import frc.robot.commands.ShootBalls;
 import frc.robot.commands.SpinShooter;
+import frc.robot.subsystems.VisionHelper;
 import swervelib.SwerveInputStream;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -50,6 +53,7 @@ public class RobotContainer
 
     private final Shooter shooter = new Shooter();
     private final Intake intake = new Intake();
+    private final VisionHelper vision = new VisionHelper();
     // Establish a Sendable Chooser that will be able to be sent to the SmartDashboard, allowing selection of desired auto
     private final SendableChooser<Command> autoChooser;
     public final Field2d field = new Field2d();
@@ -129,6 +133,8 @@ public class RobotContainer
         NamedCommands.registerCommand("TurretRight40",  AutoSetTurret.create(shooter,  40.0, 2.0));
         NamedCommands.registerCommand("RunAgitator",     AutoRunAgitator.create(shooter, 0.5, 1.0));
         NamedCommands.registerCommand("RunAgitatorBackwards", AutoRunAgitator.create(shooter, -.75, 0.25));
+        NamedCommands.registerCommand("TurnOnIntake", AutoRunIntake.create(intake, Constants.IntakeConstants.INTAKE_ROLLER_IN_SPEED, 5.0));
+        // RunIntake command
 
         // Have the autoChooser pull in all PathPlanner autos as options
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -142,6 +148,8 @@ public class RobotContainer
         autoChooser.addOption("Shoot Close Right Then Backup", new PathPlannerAuto("ShootCloseRightThenBackup"));
         autoChooser.addOption("Shoot Mid Left Then Backup",    new PathPlannerAuto("ShootMidLeftThenBackup"));
         autoChooser.addOption("Shoot Mid Right Then Backup",   new PathPlannerAuto("ShootMidRightThenBackup"));
+        autoChooser.addOption("Shoot Mid Left Then Midfield",    new PathPlannerAuto("ShootMidLeftThenToMidfield"));
+        autoChooser.addOption("Shoot Mid Right Then Midfield",   new PathPlannerAuto("ShootMidRightThenToMidfield"));
 
         // ── Basic drive tests ──────────────────────────────────────────────────
         autoChooser.addOption("Drive Forward 1s", drivebase.driveForward().withTimeout(1));
@@ -290,6 +298,12 @@ public class RobotContainer
             // Start button resets the hood encoder to 0 for debugging
             operatorXbox.start()
                 .onTrue(Commands.runOnce(() -> shooter.resetHoodEncoder(), shooter));
+
+            // Left stick button (L3) activates vision lock-on to the nearest reef (hub) AprilTag.
+            // Hold to track; release to hold the final turret position.
+            operatorXbox.leftStick()
+                .whileTrue(new LockOnHub(shooter, vision))
+                .onFalse(shooter.holdTurretPositionCmd());
         }
     }
 

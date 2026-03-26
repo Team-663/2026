@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.69,
+        "x": 4.0,
         "y": 0.45
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.9263338088445083,
+        "x": 3.2363338088445084,
         "y": 0.832681883024252
       },
       "isLocked": false,
@@ -20,12 +20,12 @@
         "y": 0.71623395149786
       },
       "prevControl": {
-        "x": 2.8927674750356633,
-        "y": 0.6644793152639075
+        "x": 2.892501570285515,
+        "y": 0.664494730032032
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "FarRightShotSpot"
     }
   ],
   "rotationTargets": [],
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 52.0
+    "rotation": 50.0
   },
   "reversed": false,
   "folder": null,
